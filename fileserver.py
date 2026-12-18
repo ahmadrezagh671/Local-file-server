@@ -392,13 +392,7 @@ class Handler(SimpleHTTPRequestHandler):
                 self.send_header("Content-Length", "0")
                 self.end_headers()
                 return None
-            for index in ("index.html", "index.htm"):
-                candidate = os.path.join(path, index)
-                if os.path.isfile(candidate):
-                    path = candidate
-                    break
-            else:
-                return self.list_directory(path)
+            return self.list_directory(path)
 
         if path.endswith("/"):
             self.send_error(404, "File not found")
